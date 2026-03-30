@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Rinconcito del Sabor | Authentic Salvadoran & Mexican | Logansport, IN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8972A;
+    --gold-light: #E8B84B;
+    --dark: #1a1208;
+    --dark2: #241a0a;
+    --cream: #fdf6ec;
+    --text: #2c1f0a;
+    --red: #8B1A1A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 1.2rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26, 18, 8, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 25px; height: 2px; background: white; transition: 0.3s; }
+  .mobile-menu { display: none; position: fixed; inset: 0; background: rgba(26,18,8,0.97); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: white; text-decoration: none; font-size: 1.5rem; font-family: 'Playfair Display', serif; }
+
+  /* HERO */
+  .hero {
+    height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-slide {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.2s ease; animation: kenburns 8s ease infinite alternate;
+  }
+  .hero-slide.active { opacity: 1; }
+  @keyframes kenburns {
+    from { transform: scale(1.0); }
+    to   { transform: scale(1.08); }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,18,8,0.5) 0%, rgba(26,18,8,0.2) 40%, rgba(26,18,8,0.7) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; text-align: center; color: white; padding: 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold); color: var(--dark);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; border-radius: 2px; margin-bottom: 1.5rem;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700; line-height: 1.1; margin-bottom: 1rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    animation: fadeUp 1.2s 0.4s ease both;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem); opacity: 0.9; margin-bottom: 2.5rem;
+    font-weight: 300; letter-spacing: 1px;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 1.2s 0.8s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    padding: 0.9rem 2.2rem; border-radius: 3px;
+    font-weight: 700; text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.7); color: white;
+    padding: 0.9rem 2.2rem; border-radius: 3px;
+    font-weight: 600; text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); background: rgba(200,151,42,0.15); transform: translateY(-2px); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--dark); color: white;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center; padding: 2.5rem 0;
+  }
+  .stat-item { padding: 1rem; border-right: 1px solid rgba(255,255,255,0.1); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--gold-light); font-weight: 700;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; text-transform: uppercase; margin-top: 0.3rem; }
+
+  /* ABOUT */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+    padding: 7rem 2rem;
+  }
+  .about-img-frame {
+    position: relative; aspect-ratio: 4/3; overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .about-img-frame::before {
+    content: ''; position: absolute; inset: -12px;
+    border: 2px solid var(--gold); border-radius: 2px; z-index: -1;
+    opacity: 0.5;
+  }
+  .about-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; line-height: 1.2;
+  }
+  .about-text h2 span { color: var(--gold); }
+  .about-text p { font-size: 1.05rem; line-height: 1.9; color: #4a3520; margin-bottom: 1.5rem; }
+  .feature-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .feature-card {
+    background: white; padding: 1.2rem; border-radius: 4px;
+    border-left: 3px solid var(--gold);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+  .feature-card .icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .feature-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 0.25rem; }
+  .feature-card p { font-size: 0.8rem; color: #6b5540; line-height: 1.5; }
+
+  /* GALLERY */
+  .gallery-section { background: var(--dark2); padding: 7rem 2rem; }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag {
+    display: inline-block; color: var(--gold); font-size: 0.75rem;
+    font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); color: white; line-height: 1.2;
+  }
+  .mosaic {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 8px;
+  }
+  .mosaic-item { overflow: hidden; position: relative; cursor: pointer; }
+  .mosaic-item:first-child { grid-row: 1 / 3; }
+  .mosaic-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .mosaic-item:hover img { transform: scale(1.06); }
+  .mosaic-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(200,151,42,0); transition: background 0.3s;
+  }
+  .mosaic-item:hover::after { background: rgba(200,151,42,0.1); }
+
+  /* MENU */
+  .menu-section { padding: 7rem 2rem; background: var(--cream); }
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 0.5rem;
+    flex-wrap: wrap; margin-bottom: 3.5rem;
+  }
+  .menu-tab {
+    padding: 0.7rem 1.8rem; background: none; border: 2px solid #d4b896;
+    font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+    color: #6b5540; border-radius: 3px; transition: all 0.2s;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--gold); border-color: var(--gold); color: var(--dark);
+  }
+  .menu-grid {
+    display: none; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .menu-grid.active { display: grid; }
+  .menu-card {
+    background: white; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .menu-card-body { padding: 1.4rem; }
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem;
+    padding-bottom: 0.6rem; border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .menu-card:hover .menu-card-name { border-color: var(--gold); }
+  .menu-card-desc { font-size: 0.85rem; color: #6b5540; line-height: 1.6; margin-bottom: 1rem; }
+  .menu-card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--gold); font-weight: 700;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial-section {
+    background: var(--dark);
+    padding: 6rem 2rem; text-align: center;
+  }
+  .pullquote {
+    max-width: 800px; margin: 0 auto;
+  }
+  .pullquote .quote-mark {
+    font-family: 'Playfair Display', serif; font-size: 6rem;
+    color: var(--gold); line-height: 0.5; display: block; margin-bottom: 2rem;
+  }
+  .pullquote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    color: white; line-height: 1.6; font-style: italic; margin-bottom: 2rem;
+  }
+  .pullquote cite { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; font-style: normal; }
+  .stars { color: var(--gold-light); font-size: 1.4rem; margin-bottom: 1.5rem; }
+
+  /* CONTACT */
+  .contact-section { padding: 7rem 2rem; background: white; }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem; max-width: 1000px; margin: 0 auto;
+  }
+  .contact-card {
+    background: var(--cream); padding: 2.5rem 2rem; border-radius: 6px;
+    text-align: center; transition: transform 0.25s, box-shadow 0.25s;
+    border-bottom: 3px solid transparent;
+  }
+  .contact-card:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0,0,0,0.1); border-color: var(--gold); }
+  .contact-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .contact-card h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.7rem; color: var(--dark); }
+  .contact-card a, .contact-card p { color: #5a4228; text-decoration: none; font-size: 0.95rem; line-height: 1.7; }
+  .contact-card a:hover { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2.5rem; font-size: 0.85rem; line-height: 1.7;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem;
+    color: var(--gold-light); display: block; margin-bottom: 1rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+    .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+    .mosaic-item:first-child { grid-row: auto; }
+    .feature-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">El Rinconcito del Sabor</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">Our Story</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#contact" onclick="toggleMenu()">Visit Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-slide active" style="background-image: url('photo1.jpg')"></div>
+  <div class="hero-slide" style="background-image: url('photo2.jpg')"></div>
+  <div class="hero-slide" style="background-image: url('photo3.jpg')"></div>
+  <div class="hero-slide" style="background-image: url('photo4.jpg')"></div>
+  <div class="hero-slide" style="background-image: url('photo5.jpg')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Authentic Salvadoran &amp; Mexican</div>
+    <h1 class="hero-title">El Rinconcito<br>del Sabor</h1>
+    <p class="hero-sub">Handcrafted pupusas &amp; traditional flavors — Logansport, Indiana</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="tel:5747022834" class="btn-outline">Call to Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Authentic Recipes</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Years in Logansport</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">#1</div>
+    <div class="stat-label">Salvadoran in Cass County</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-img-frame reveal-left">
+      <img src="photo2.jpg" alt="El Rinconcito del Sabor food">
+    </div>
+    <div class="about-text reveal-right">
+      <h2>A Little Corner<br>of <span>Authentic Flavor</span></h2>
+      <p>El Rinconcito del Sabor brought the rich, soulful tradition of Salvadoran cuisine to Logansport — and Cass County quickly fell in love. Every dish is made with care, from hand-pressed pupusas to slow-simmered tacos.</p>
+      <p>It is the kind of food that fills the room with warmth before it ever reaches the table.</p>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div class="icon">🫓</div>
+          <h4>Handmade Pupusas</h4>
+          <p>Pressed fresh daily — the heart of Salvadoran cooking</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🌮</div>
+          <h4>Authentic Tacos</h4>
+          <p>Asada, chorizo, and tinga on house-made tortillas</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🍳</div>
+          <h4>Salvadoran Breakfast</h4>
+          <p>Traditional desayuno to start your day right</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🫔</div>
+          <h4>Baleadas &amp; Tamales</h4>
+          <p>Classic Honduran baleadas and hand-wrapped tamales</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="section-header reveal">
+    <div class="section-tag">From Our Kitchen</div>
+    <h2 class="section-title">Fresh, Handcrafted &amp; Delicious</h2>
+  </div>
+  <div class="mosaic reveal">
+    <div class="mosaic-item"><img src="photo2.jpg" alt="Salvadoran food Logansport"></div>
+    <div class="mosaic-item"><img src="photo1.jpg" alt="El Rinconcito del Sabor"></div>
+    <div class="mosaic-item"><img src="photo3.jpg" alt="Authentic Mexican cuisine"></div>
+    <div class="mosaic-item"><img src="photo4.jpg" alt="Pupusas Logansport Indiana"></div>
+    <div class="mosaic-item"><img src="photo5.jpg" alt="Traditional Salvadoran dishes"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Serve</div>
+    <h2 class="section-title" style="color: var(--dark);">Our Menu</h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="showTab('pupusas')">Pupusas</button>
+    <button class="menu-tab" onclick="showTab('tacos')">Tacos</button>
+    <button class="menu-tab" onclick="showTab('baleadas')">Baleadas</button>
+    <button class="menu-tab" onclick="showTab('desayuno')">Desayuno</button>
+    <button class="menu-tab" onclick="showTab('extras')">Tamales &amp; More</button>
+  </div>
+
+  <div class="menu-grid active" id="tab-pupusas">
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Pupusa de Queso</div>
+        <div class="menu-card-desc">Hand-pressed corn masa stuffed with rich, melted cheese. A Salvadoran classic served with curtido and salsa roja.</div>
+        <div class="menu-card-price">$3.00</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Pupusa de Frijoles con Queso</div>
+        <div class="menu-card-desc">Creamy refried beans and melted cheese folded into a perfectly pressed masa disc.</div>
+        <div class="menu-card-price">$3.00</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Pupusa de Chicharrón con Queso</div>
+        <div class="menu-card-desc">Savory ground pork (chicharrón) and cheese — the most popular combination in El Salvador.</div>
+        <div class="menu-card-price">$3.00</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Pupusa Especial Mixta</div>
+        <div class="menu-card-desc">Chicharrón, frijoles, and loroco blossom — the house special that has everything.</div>
+        <div class="menu-card-price">$3.50</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="tab-tacos">
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tacos de Asada</div>
+        <div class="menu-card-desc">Tender grilled carne asada on corn tortillas with onion, cilantro, and house salsa.</div>
+        <div class="menu-card-price">$3.50 each</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tacos de Chorizo</div>
+        <div class="menu-card-desc">Spiced Mexican chorizo on corn tortillas, topped with fresh onion and cilantro.</div>
+        <div class="menu-card-price">$3.50 each</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tacos de Tinga</div>
+        <div class="menu-card-desc">Shredded chicken simmered in smoky chipotle-tomato sauce, served on warm corn tortillas.</div>
+        <div class="menu-card-price">$3.50 each</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tacos al Pastor</div>
+        <div class="menu-card-desc">Marinated pork with pineapple and chili, slow-cooked the traditional way.</div>
+        <div class="menu-card-price">$3.50 each</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="tab-baleadas">
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Baleada Sencilla</div>
+        <div class="menu-card-desc">A warm flour tortilla loaded with refried beans, fresh cheese, and crema. Simple, satisfying.</div>
+        <div class="menu-card-price">$4.75</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Baleada de Asada</div>
+        <div class="menu-card-desc">Flour tortilla with frijoles, queso, crema, huevo, avocado, and grilled carne asada.</div>
+        <div class="menu-card-price">$8.00</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Baleada de Pollo</div>
+        <div class="menu-card-desc">Tender chicken with beans, cheese, sour cream, egg, and avocado in a warm flour tortilla.</div>
+        <div class="menu-card-price">$8.00</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Baleada de Tinga</div>
+        <div class="menu-card-desc">Chipotle shredded chicken with all the classic baleada toppings — a favorite combination.</div>
+        <div class="menu-card-price">$8.00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="tab-desayuno">
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Desayuno Salvadoreño</div>
+        <div class="menu-card-desc">A traditional Salvadoran breakfast featuring scrambled eggs, refried beans, crema, and tortillas. Start your morning right.</div>
+        <div class="menu-card-price">$13.25</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Desayuno con Carne Asada</div>
+        <div class="menu-card-desc">Traditional Salvadoran breakfast elevated with grilled carne asada alongside eggs, beans, and tortillas.</div>
+        <div class="menu-card-price">$19.40</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Desayuno con Pollo Frito</div>
+        <div class="menu-card-desc">Crispy fried chicken alongside the full Salvadoran breakfast spread — eggs, beans, crema, and tortillas.</div>
+        <div class="menu-card-price">$17.00</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Orden de Plátanos</div>
+        <div class="menu-card-desc">Sweet fried plantains served with refried beans and crema. A beloved side or light meal.</div>
+        <div class="menu-card-price">$7.95</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="tab-extras">
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tamal Rojo</div>
+        <div class="menu-card-desc">Slow-cooked masa filled with seasoned pork in a rich red chili sauce, wrapped in a corn husk.</div>
+        <div class="menu-card-price">$2.50</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tamal Verde</div>
+        <div class="menu-card-desc">Masa steamed in a corn husk with a bright, herbaceous green sauce filling.</div>
+        <div class="menu-card-price">$2.50</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tamal Raja</div>
+        <div class="menu-card-desc">Traditional tamale with roasted peppers — a vegetarian-friendly classic with deep flavor.</div>
+        <div class="menu-card-price">$2.50</div>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-body">
+        <div class="menu-card-name">Horchata</div>
+        <div class="menu-card-desc">House-made rice milk with cinnamon and vanilla. Cool, sweet, and the perfect companion to any meal.</div>
+        <div class="menu-card-price">Ask your server</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="pullquote reveal">
+    <span class="quote-mark">"</span>
+    <div class="stars">★★★★★</div>
+    <blockquote>Absolutely delicious! We loved the pupusas, sope, skillet, and horchata. The salsa and chips were the best ever.</blockquote>
+    <cite>— Jose S., Google Review</cite>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header reveal" style="margin-bottom: 3.5rem;">
+    <div class="section-tag">Find Us</div>
+    <h2 class="section-title">Come Visit Us</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <div class="contact-icon">📍</div>
+      <h4>Location</h4>
+      <a href="https://maps.google.com/?q=921+N+3rd+St,+Logansport,+IN+46947" target="_blank">
+        921 N 3rd St<br>Logansport, IN 46947
+      </a>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-icon">📞</div>
+      <h4>Phone</h4>
+      <a href="tel:5747022834">(574) 702-2834</a>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-icon">🕐</div>
+      <h4>Hours</h4>
+      <p>
+        Mon–Tue: Closed<br>
+        Wed–Thu: 9am – 6pm<br>
+        Fri: 9am – 8pm<br>
+        Sat: 7am – 8pm<br>
+        Sun: 7am – 4pm
+      </p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-icon">✉️</div>
+      <h4>Email</h4>
+      <a href="mailto:elrinconcitodelsaborllc@gmail.com">elrinconcitodelsaborllc<br>@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">El Rinconcito del Sabor</span>
+  921 N 3rd St, Logansport, IN 46947 &nbsp;|&nbsp; <a href="tel:5747022834" style="color: var(--gold-light);">(574) 702-2834</a><br><br>
+  &copy; 2026 El Rinconcito del Sabor. All rights reserved.
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Hero slideshow
+  let slides = document.querySelectorAll('.hero-slide');
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }, 5000);
+
+  // Menu tabs
+  function showTab(tab) {
+    document.querySelectorAll('.menu-grid').forEach(g => g.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
